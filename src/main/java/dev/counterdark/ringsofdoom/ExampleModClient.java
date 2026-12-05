@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package dev.counterdark.ringsofdoom;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;

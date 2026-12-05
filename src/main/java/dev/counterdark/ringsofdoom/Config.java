@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package dev.counterdark.ringsofdoom;
 
 import java.util.List;
 import java.util.Set;
