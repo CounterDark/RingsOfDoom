@@ -1,13 +1,6 @@
 {
-  "itemGroup.ringsofdoom": "Example Mod Tab",
-  "block.ringsofdoom.example_block": "Example Block",
-  "item.ringsofdoom.example_item": "Example Item",
-
-  "ringsofdoom.configuration.title": "Example Mod Configs",
-  "ringsofdoom.configuration.section.ringsofdoom.common.toml": "Example Mod Configs",
-  "ringsofdoom.configuration.section.ringsofdoom.common.toml.title": "Example Mod Configs",
-  "ringsofdoom.configuration.items": "Item List",
-  "ringsofdoom.configuration.logDirtBlock": "Log Dirt Block",
-  "ringsofdoom.configuration.magicNumberIntroduction": "Magic Number Text",
-  "ringsofdoom.configuration.magicNumber": "Magic Number"
+  "ringsofdoom.configuration.title": "Rings of Doom Configs",
+  "ringsofdoom.configuration.section.ringsofdoom.common.toml": "Rings of Doom Configs",
+  "ringsofdoom.configuration.section.ringsofdoom.common.toml.title": "Rings of Doom Configs",
+  "ringsofdoom.configuration.debugLogging": "Debug Logging"
 }

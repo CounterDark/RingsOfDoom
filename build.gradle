@@ -27,7 +27,26 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    // Each repository is limited to the groups it hosts, so Gradle never asks the wrong server.
+    exclusiveContent {
+        forRepository { maven { name = 'Shadows of Fire'; url = 'https://maven.shadowsoffire.dev/releases' } }
+        filter { includeGroup 'dev.shadowsoffire' }
+    }
+    exclusiveContent {
+        // BlameJared hosts Patchouli (Vazkii) and JEI (mezz)
+        forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'vazkii.patchouli'; includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
+    }
+    exclusiveContent {
+        // Curios is pulled in transitively by Apotheosis / Apothic Attributes
+        forRepository { maven { name = 'Curios'; url = 'https://maven.theillusivec4.top' } }
+        filter { includeGroup 'top.theillusivec4.curios' }
+    }
+    exclusiveContent {
+        // Jade is published on Modrinth
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 base {
@@ -111,12 +130,17 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // --- Required mods we compile against (also on the dev runtime classpath) ---
+    implementation "dev.shadowsoffire:Placebo:${minecraft_version}-${placebo_version}"
+    implementation "dev.shadowsoffire:ApothicAttributes:${minecraft_version}-${apothic_attributes_version}"
+    implementation "dev.shadowsoffire:Apotheosis:${minecraft_version}-${apotheosis_version}"
+
+    // --- Optional mods, only loaded in our dev game (localRuntime = not published as our dependency) ---
+    localRuntime "dev.shadowsoffire:ApothicSpawners:${minecraft_version}-${apothic_spawners_version}"
+    localRuntime "dev.shadowsoffire:ApothicEnchanting:${minecraft_version}-${apothic_enchanting_version}"
+    localRuntime "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    localRuntime "maven.modrinth:jade:${jade_version}"
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
@@ -145,6 +169,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            placebo_version        : placebo_version,
+            apothic_attributes_version: apothic_attributes_version,
+            apotheosis_version     : apotheosis_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -166,7 +193,7 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = "file://${project.projectDir}/repo"
         }
     }
 }

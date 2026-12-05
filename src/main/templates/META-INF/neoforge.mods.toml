@@ -36,11 +36,11 @@ displayName="${mod_name}" #mandatory
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+authors="CounterDark"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+Rings of Doom: mob difficulty scales with distance from world centre (rings) and per-world region weights, built on Apotheosis and Apothic Attributes.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -85,3 +85,26 @@ Example mod description.
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+# --- Apotheosis family ---
+# ordering="AFTER" makes our mod load after these, so our datapack overrides win over theirs.
+[[dependencies.${mod_id}]]
+    modId="placebo"
+    type="required"
+    versionRange="[${placebo_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="apothic_attributes"
+    type="required"
+    versionRange="[${apothic_attributes_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="apotheosis"
+    type="required"
+    versionRange="[${apotheosis_version},)"
+    ordering="AFTER"
+    side="BOTH"
