@@ -26,7 +26,7 @@ Several numbers the user gave as ordinals ("7th ring", "8th ring") are recorded 
 Circle: `d = sqrt(x² + z²)` from (0,0) in block coordinates of the current dimension.
 
 ### 2.2 Overworld ring formula
-Parameters (server config, snapshotted into world SavedData at world creation so later config edits don't reshuffle an existing world `[A]`):
+Parameters (server config, snapshotted into world SavedData `data/ringsofdoom/ring_params.dat` when the world first starts, so later config edits don't reshuffle an existing world `[A]`). The snapshot holds the layout only (B, E, baseRings, totalRings, `netherScale`, End params). `netherDifficulty` is a balance knob and stays live config. To re-layout an existing world, delete that file.
 
 | Param | Default | Meaning |
 |---|---|---|
@@ -41,8 +41,10 @@ The continuous ring progress `f(d)` gives `ring = clamp(floor(f(d)), 0, totalRin
 d <= B:          f = baseRings * (1 - (1 - d/B)^2)                  // easeOutQuad over the base area
 B < d < 2E/3:    f = baseRings + ln(d/B) / ln(r)                     // geometric: each ring ~1.79x wider
                  r = (2E / (3B)) ^ (1 / (totalRings - 1 - baseRings)) // = 2000^(1/13) ≈ 1.7944
-d >= 2E/3:       f = totalRings - 1                                  // last ring: 2/3 of edge -> edge
+d >= 2E/3:       f = (totalRings - 1) + (d - 2E/3) / (E/3)           // last ring: 2/3 of edge -> edge (linear)
 ```
+
+`f` is clamped to `[0, totalRings]`. `f - ring` is the progress through the current ring that `/ringsofdoom info` shows. In the last ring it grows linearly from 2E/3 to E, and the ring number is still clamped to `totalRings - 1`.
 
 Every ring is wider than the one before it:
 
@@ -71,11 +73,11 @@ Every ring is wider than the one before it:
 | 20 | 19,999,989 | 29,999,984 | 9,999,995 | 64.91 | 77.89 |
 
 ### 2.3 Ring difficulty
-`D(n) = (n + 1) · ln(n + 2)`, growing as `n·log n`. It is the input to the level formula in §4. The curve is stored in `ring_levels.json`, so packs can replace it.
+`D(n) = (n + 1) · ln(n + 2)`, growing as `n·log n`. It is the input to the level formula in §4. In M1 it is computed in code (`RingMath.difficulty`). Moving the curve into `ring_levels.json`, so packs can replace it, comes with the level formula in M2.
 
 ### 2.4 Dimensions
 
-- **Nether:** same formula with `B/8` and `E/8` (equivalent to `f(8·d)`), and difficulty multiplier `netherDifficulty = 1.2`.
+- **Nether:** same formula with `B/8` and `E/8` (equivalent to `f(8·d)`, config `netherScale = 8`), and difficulty multiplier `netherDifficulty = 1.2`.
 - **End:** fixed widths, starting from a "hard" ring:
   ```
   d < 1000:   ring 7                          // main island = one step past the base area
@@ -83,6 +85,7 @@ Every ring is wider than the one before it:
   capped at ring 20
   ```
   So 1,000–6,000 is Ring 8, 6,000–11,000 is Ring 9, and so on. Ring 20 is reached around 61,000 blocks.
+  Config: `endIslandRing = 7`, `endIslandRadius = 1000`, `endRingWidth = 5000`.
 - **Other / modded dimensions:** treated like the Overworld with multiplier 1.0 `[A]`. A per-dimension data override comes later.
 
 ## 3. Regions
@@ -297,7 +300,7 @@ Every element and trait has a counter: our enchantments, or mod items (Curios, a
 
 | Where | What |
 |---|---|
-| `config/ringsofdoom-server.toml` | ring params (B, E, baseRings, totalRings), nether scale & multiplier, End rules, density per ring, speed caps, `k`, toggles, debug logging |
+| `<world>/serverconfig/ringsofdoom-server.toml` (NeoForge `SERVER` config, one per save; new worlds copy `defaultconfigs/ringsofdoom-server.toml` if it exists) | ring params (B, E, baseRings, totalRings), nether scale & multiplier, End rules, density per ring, speed caps, `k`, toggles, debug logging |
 | datapack `data/ringsofdoom/ringsofdoom/` | `ring_levels.json`, `biome_groups/`, `archetypes/`, `affixes/`, `elements/`, `traits/`, `mob_rings/`, `spawn_rules/`, `invader_rules/`, `tier_bonus.json` |
 | datapack overrides of Apotheosis | `data/apotheosis/advancement/progression/*.json`, `data/apotheosis/apotheosis/tier_augments/**`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json` |
 | `config/ringsofdoom-client.toml` | region title on/off, nameplate level on/off, HUD options |

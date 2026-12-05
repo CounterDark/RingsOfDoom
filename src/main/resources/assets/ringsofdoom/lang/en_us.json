@@ -1,6 +1,25 @@
 {
   "ringsofdoom.configuration.title": "Rings of Doom Configs",
-  "ringsofdoom.configuration.section.ringsofdoom.common.toml": "Rings of Doom Configs",
-  "ringsofdoom.configuration.section.ringsofdoom.common.toml.title": "Rings of Doom Configs",
-  "ringsofdoom.configuration.debugLogging": "Debug Logging"
+  "ringsofdoom.configuration.section.ringsofdoom.server.toml": "Rings of Doom Server Configs",
+  "ringsofdoom.configuration.section.ringsofdoom.server.toml.title": "Rings of Doom Server Configs",
+  "ringsofdoom.configuration.debugLogging": "Debug Logging",
+  "ringsofdoom.configuration.rings": "Rings",
+  "ringsofdoom.configuration.rings.button": "Ring Layout",
+  "ringsofdoom.configuration.baseDistance": "Base Distance",
+  "ringsofdoom.configuration.baseRings": "Base Rings",
+  "ringsofdoom.configuration.edgeDistance": "Edge Distance",
+  "ringsofdoom.configuration.totalRings": "Total Rings",
+  "ringsofdoom.configuration.netherScale": "Nether Distance Scale",
+  "ringsofdoom.configuration.endIslandRing": "End Island Ring",
+  "ringsofdoom.configuration.endIslandRadius": "End Island Radius",
+  "ringsofdoom.configuration.endRingWidth": "End Ring Width",
+  "ringsofdoom.configuration.netherDifficulty": "Nether Difficulty Multiplier",
+
+  "commands.ringsofdoom.info.header": "Rings of Doom at %s, %s (%s)",
+  "commands.ringsofdoom.info.ring": "Ring %s of %s · %s%% through (progress %s)",
+  "commands.ringsofdoom.info.distance": "Distance %s blocks · %s",
+  "commands.ringsofdoom.info.next_ring": "next ring at %s",
+  "commands.ringsofdoom.info.last_ring": "last ring",
+  "commands.ringsofdoom.info.difficulty": "D = %s",
+  "commands.ringsofdoom.info.difficulty_scaled": "D = %s × %s = %s"
 }
