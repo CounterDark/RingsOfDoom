@@ -29,7 +29,7 @@ public final class RegionParamsData extends SavedData {
         this.cellSize = cellSize;
     }
 
-    /** Voronoi grid size in blocks (DESIGN §3.1). */
+    /** Voronoi grid size in blocks. */
     public int cellSize() {
         return cellSize;
     }

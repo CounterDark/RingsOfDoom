@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
 /**
- * Server → client: the player entered a new region or ring (DESIGN §3.3). Data only; the client decides how and
+ * Server → client: the player entered a new region or ring. Data only; the client decides how and
  * for how long to show it. The name is a Component, so the client translates it into its own language.
  *
  * @param ring         ring at the player's position

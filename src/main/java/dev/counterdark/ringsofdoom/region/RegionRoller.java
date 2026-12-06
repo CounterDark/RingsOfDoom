@@ -7,7 +7,7 @@ import java.util.TreeMap;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Rolls a region's profile from its seed and its biome group's base values (DESIGN §3.2).
+ * Rolls a region's profile from its seed and its biome group's base values.
  * Pure Java, covered by RegionRollerTest. The same seed and spec always give the same result.
  *
  * <p>The roll order is part of the world format: adding a new roll must go at the end, or existing

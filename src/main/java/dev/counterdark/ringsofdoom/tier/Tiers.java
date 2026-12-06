@@ -5,7 +5,7 @@ import dev.shadowsoffire.apotheosis.tiers.WorldTier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 
-/** Apotheosis World Tier lookups for the level formula (DESIGN §4.1, §8). */
+/** Apotheosis World Tier lookups for the level formula. */
 public final class Tiers {
     private Tiers() {}
 

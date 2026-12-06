@@ -11,7 +11,7 @@ import dev.counterdark.ringsofdoom.ring.RingMath;
 class LevelMathTest {
     private static final double K = 1.5;
 
-    /** The rough values listed in DESIGN §4.1 (overworld, no region, Haven). */
+    /** The rough values listed in the design doc (overworld, no region, Haven). */
     @ParameterizedTest
     @CsvSource({ "0,1", "3,10", "6,22", "10,41", "20,97" })
     void overworldLevelsMatchDesign(int ring, int expected) {

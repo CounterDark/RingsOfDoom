@@ -20,7 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 
 /**
- * Region lookup (DESIGN §3): Voronoi cell + biome group → cached {@link RegionProfile}. Server side only.
+ * Region lookup: Voronoi cell + biome group → cached {@link RegionProfile}. Server side only.
  *
  * <p>Safe to call from worldgen threads (chunk-generation spawns): the data is replaced atomically on reload
  * and the caches are thread-safe. Callers pass the biome in, so this class never loads chunks itself.

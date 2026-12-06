@@ -8,11 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-/** Checks RingMath against the ring table in DESIGN §2.2 and the dimension rules in §2.4. */
+/** Checks RingMath against the ring table and the dimension rules. */
 class RingMathTest {
     private static final RingParams P = RingParams.DEFAULT;
 
-    /** Columns: ring, from, to, D(n), Nether D (x1.2). Copied from DESIGN §2.2. */
+    /** Columns: ring, from, to, D(n), Nether D (x1.2). Copied from the design doc. */
     @ParameterizedTest(name = "Ring {0}")
     @CsvSource({
             "0,  0,          742,        0.69,  0.83",

@@ -1,7 +1,7 @@
 package dev.counterdark.ringsofdoom.ring;
 
 /**
- * Ring layout of one world (DESIGN §2.2, §2.4). Pure data, no Minecraft classes, so JUnit can use it.
+ * Ring layout of one world. Pure data, no Minecraft classes, so JUnit can use it.
  * A world keeps its own copy in {@link RingParamsData}, so later config edits don't move existing rings.
  *
  * @param baseDistance    B: radius that holds the base rings

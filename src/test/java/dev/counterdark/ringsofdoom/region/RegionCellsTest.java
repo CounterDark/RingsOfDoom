@@ -9,7 +9,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-/** Checks the jittered Voronoi cells of DESIGN §3.1. */
+/** Checks the jittered Voronoi cells. */
 class RegionCellsTest {
     private static final long SEED = 123456789L;
     private static final int SIZE = 768;

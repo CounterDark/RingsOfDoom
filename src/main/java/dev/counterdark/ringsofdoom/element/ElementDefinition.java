@@ -10,7 +10,7 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.util.ExtraCodecs;
 
 /**
- * An element from {@code data/<ns>/ringsofdoom/elements/<id>.json} (DESIGN §5.1). For now it only names
+ * An element from {@code data/<ns>/ringsofdoom/elements/<id>.json}. For now it only names
  * regions (M3); damage, resistance and the {@code opposes} pair arrive in M5.
  *
  * @param color          RGB colour, written as {@code "#RRGGBB"}

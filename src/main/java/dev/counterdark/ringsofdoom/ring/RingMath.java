@@ -1,7 +1,7 @@
 package dev.counterdark.ringsofdoom.ring;
 
 /**
- * Ring formulas from DESIGN §2. Pure static functions (like a C# static class), covered by RingMathTest.
+ * Ring formulas. Pure static functions (like a C# static class), covered by RingMathTest.
  *
  * <p>"Progress" f is the continuous ring position: ring = floor(f), and the fraction f - ring tells how far
  * into that ring a position is.
@@ -12,7 +12,7 @@ public final class RingMath {
     /** Position in a ring, as shown by /ringsofdoom info. */
     public record RingPosition(int ring, double progress, double fraction, double difficulty) {}
 
-    /** Ring difficulty D(n) = (n + 1) * ln(n + 2), DESIGN §2.3. */
+    /** Ring difficulty D(n) = (n + 1) * ln(n + 2). */
     public static double difficulty(int ring) {
         return (ring + 1) * Math.log(ring + 2);
     }

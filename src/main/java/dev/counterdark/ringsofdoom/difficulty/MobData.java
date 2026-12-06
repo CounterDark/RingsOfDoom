@@ -10,7 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /**
- * What Rings of Doom decided about a mob when it spawned (DESIGN §4.1). Stored on the entity as the
+ * What Rings of Doom decided about a mob when it spawned. Stored on the entity as the
  * {@code ringsofdoom:mob_data} attachment, saved with the entity and synced to clients (for Jade).
  * Immutable: replace it with setData, never mutate it.
  *

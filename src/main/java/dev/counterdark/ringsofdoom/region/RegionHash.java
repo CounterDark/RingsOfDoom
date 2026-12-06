@@ -1,7 +1,7 @@
 package dev.counterdark.ringsofdoom.region;
 
 /**
- * Deterministic hashing and random numbers for regions (DESIGN §3). Pure Java, no Minecraft state.
+ * Deterministic hashing and random numbers for regions. Pure Java, no Minecraft state.
  *
  * <p>We use our own SplitMix64 instead of java.util.Random so the same world seed gives the same regions
  * on every Java version, forever: changing this class reshuffles every existing world.

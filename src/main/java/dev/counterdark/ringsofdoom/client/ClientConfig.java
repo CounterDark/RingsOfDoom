@@ -2,7 +2,7 @@ package dev.counterdark.ringsofdoom.client;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Client config: {@code config/ringsofdoom-client.toml} (DESIGN §10). Only affects what this player sees. */
+/** Client config: {@code config/ringsofdoom-client.toml}. Only affects what this player sees. */
 public final class ClientConfig {
     private ClientConfig() {}
 

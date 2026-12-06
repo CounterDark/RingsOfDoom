@@ -21,13 +21,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Watches each player's region and ring and sends a {@link RegionTitlePayload} when either changes (DESIGN §3.3).
+ * Watches each player's region and ring and sends a {@link RegionTitlePayload} when either changes.
  * Runs every {@link #CHECK_INTERVAL} ticks per player, on the server thread only.
  */
 public final class RegionTracker {
     private RegionTracker() {}
 
-    /** Ticks between checks (DESIGN §11). */
+    /** Ticks between checks. */
     private static final int CHECK_INTERVAL = 20;
     /** How many recently shown regions each player remembers for the cooldown. */
     private static final int RECENT_LIMIT = 16;

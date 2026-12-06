@@ -1,7 +1,7 @@
 package dev.counterdark.ringsofdoom.region;
 
 /**
- * Jittered Voronoi cells (DESIGN §3.1). Pure Java, covered by RegionCellsTest.
+ * Jittered Voronoi cells. Pure Java, covered by RegionCellsTest.
  *
  * <p>The plane is cut into a square grid of {@code size} blocks. Each grid square gets one seed point at a
  * random spot inside it (kept 10% away from the edges). A position belongs to the cell of the nearest seed

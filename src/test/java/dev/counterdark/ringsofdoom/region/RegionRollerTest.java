@@ -11,9 +11,9 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-/** Checks the seeded region profile roll of DESIGN §3.2. */
+/** Checks the seeded region profile roll. */
 class RegionRollerTest {
-    /** The forest example from DESIGN §3.2. */
+    /** The forest example from the design doc. */
     private static final RegionRoller.Spec FOREST = new RegionRoller.Spec(
             1.0, 0.1, -1, 0, 1, 3,
             Map.of("poison", 30.0, "fire", 10.0, "cold", 5.0),

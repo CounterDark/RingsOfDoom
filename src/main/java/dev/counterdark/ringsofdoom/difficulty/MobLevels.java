@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 
 /**
- * Gives monsters a level when they spawn and applies the v0.1 health/damage scaling (DESIGN §4.1, §4.2).
+ * Gives monsters a level when they spawn and applies the v0.1 health/damage scaling.
  * The level is computed once and stored in {@link ModAttachments#MOB_DATA}; there is no per-tick work.
  */
 public final class MobLevels {
@@ -91,7 +91,7 @@ public final class MobLevels {
         return mob.getExistingDataOrNull(ModAttachments.MOB_DATA);
     }
 
-    /** DESIGN §6 scaling scope: MONSTER-category mobs. The ringsofdoom:no_scaling tag comes with M6. */
+    /** Scaling scope: MONSTER-category mobs. The ringsofdoom:no_scaling tag comes with M6. */
     public static boolean shouldScale(Mob mob) {
         return Config.SCALE_MOBS.getAsBoolean() && mob.getType().getCategory() == MobCategory.MONSTER;
     }

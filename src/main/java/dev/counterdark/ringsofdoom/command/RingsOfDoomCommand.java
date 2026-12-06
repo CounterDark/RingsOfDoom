@@ -58,7 +58,7 @@ public final class RingsOfDoomCommand {
                 .then(Commands.literal("info").executes(RingsOfDoomCommand::info)));
     }
 
-    /** Ring, progress and D at the source position (DESIGN §3.3). Works for players and with /execute positioned. */
+    /** Ring, progress and D at the source position. Works for players and with /execute positioned. */
     private static int info(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack source = ctx.getSource();
         ServerLevel level = source.getLevel();

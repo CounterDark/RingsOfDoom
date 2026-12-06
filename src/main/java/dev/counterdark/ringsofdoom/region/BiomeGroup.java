@@ -21,7 +21,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.level.biome.Biome;
 
 /**
- * A biome group from {@code data/<ns>/ringsofdoom/biome_groups/<id>.json} (DESIGN §3.1, §3.2): which biomes
+ * A biome group from {@code data/<ns>/ringsofdoom/biome_groups/<id>.json}: which biomes
  * belong to it, and the base values every region of this group rolls its profile from.
  *
  * @param biomes         biome ids and {@code #tags}; a biome goes to the matching group with the highest priority

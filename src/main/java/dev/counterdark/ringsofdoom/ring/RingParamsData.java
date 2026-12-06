@@ -13,7 +13,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 /**
  * The world's copy of {@link RingParams}, saved in {@code <world>/data/ringsofdoom/ring_params.dat}.
  * Created from the server config the first time a world starts, then never changed, so editing the
- * config later can't move rings under existing builds (DESIGN §2.2).
+ * config later can't move rings under existing builds.
  *
  * <p>SavedData is Minecraft's per-world storage; a {@link Codec} (a JSON/NBT (de)serializer contract,
  * like a System.Text.Json converter) describes how it is written to disk.

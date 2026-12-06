@@ -1,6 +1,6 @@
 package dev.counterdark.ringsofdoom.difficulty;
 
-/** Mob level formula and v0.1 stat scaling (DESIGN §4.1, §4.2). Pure functions, covered by LevelMathTest. */
+/** Mob level formula and v0.1 stat scaling. Pure functions, covered by LevelMathTest. */
 public final class LevelMath {
     private LevelMath() {}
 

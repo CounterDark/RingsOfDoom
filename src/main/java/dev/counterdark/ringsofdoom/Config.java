@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Server config: {@code <world>/serverconfig/ringsofdoom-server.toml}. New worlds copy it from
- * {@code defaultconfigs/ringsofdoom-server.toml} if that file exists. See docs/DESIGN.md §10.
+ * {@code defaultconfigs/ringsofdoom-server.toml} if that file exists.
  */
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -15,10 +15,10 @@ public class Config {
             .comment("Log extra information about ring/region/difficulty calculations.")
             .define("debugLogging", false);
 
-    // --- Rings (DESIGN §2). Layout values are copied into the world once, when it first starts. ---
+    // --- Rings. Layout values are copied into the world once, when it first starts. ---
     static {
         BUILDER.comment(
-                "Ring layout (DESIGN §2). The layout values are saved into the world the first time it starts",
+                "Ring layout. The layout values are saved into the world the first time it starts",
                 "(data/ringsofdoom/ring_params.dat). Changing them later has no effect on that world.")
                 .push("rings");
     }
@@ -50,16 +50,16 @@ public class Config {
 
     // Not part of the layout snapshot: a balance knob, safe to change at any time.
     public static final ModConfigSpec.DoubleValue NETHER_DIFFICULTY = BUILDER
-            .comment("Difficulty multiplier for the Nether (m_dim in DESIGN §4.1). Not saved into the world; changes apply immediately.")
+            .comment("Difficulty multiplier for the Nether (m_dim). Not saved into the world; changes apply immediately.")
             .defineInRange("netherDifficulty", 1.2, 0.0, 100.0);
 
     static {
         BUILDER.pop();
     }
 
-    // --- Mob levels (DESIGN §4.1, §4.2). Balance knobs, read at each spawn, safe to change at any time. ---
+    // --- Mob levels. Balance knobs, read at each spawn, safe to change at any time. ---
     static {
-        BUILDER.comment("Mob levels and v0.1 stat scaling (DESIGN §4). Applied when a mob spawns; existing mobs keep their level.")
+        BUILDER.comment("Mob levels and v0.1 stat scaling. Applied when a mob spawns; existing mobs keep their level.")
                 .push("levels");
     }
 
@@ -90,9 +90,9 @@ public class Config {
         BUILDER.pop(2);
     }
 
-    // --- Regions (DESIGN §3). ---
+    // --- Regions. ---
     static {
-        BUILDER.comment("Regions (DESIGN §3): seeded Voronoi cells combined with biome groups.").push("regions");
+        BUILDER.comment("Regions: seeded Voronoi cells combined with biome groups.").push("regions");
     }
 
     public static final ModConfigSpec.IntValue REGION_CELL_SIZE = BUILDER

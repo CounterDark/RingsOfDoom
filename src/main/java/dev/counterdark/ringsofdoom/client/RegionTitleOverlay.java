@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Region title at the top centre of the screen (DESIGN §3.3): the region name, and below it the ring and the
+ * Region title at the top centre of the screen: the region name, and below it the ring and the
  * average monster level. Fades in, stays, fades out. Pushed down below any boss bars.
  *
  * <p>A GUI layer is a callback the HUD calls every frame, in a fixed order with the vanilla layers.

@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /**
- * A region's rolled profile (DESIGN §3.2). Computed lazily from the region seed and cached by {@link Regions}.
+ * A region's rolled profile. Computed lazily from the region seed and cached by {@link Regions}.
  *
  * @param levelMult        multiplies k · m_dim · D in the level formula
  * @param offsetMin        lowest level offset a spawn here can get
