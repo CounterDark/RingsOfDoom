@@ -289,7 +289,7 @@ Every element and trait has a counter: our enchantments, or mod items (Curios, a
   }
   ```
   `ring_N_plus` tags contain every material from Ring N or further out. The criterion is added to `requirements`.
-- **Monster Tier Augments disabled:** override all 15 `target: monsters` files (frontier 1, ascent 2, summit 6, pinnacle 6) under `data/apotheosis/apotheosis/tier_augments/` with `{"neoforge:conditions":[{"type":"neoforge:false"}]}`. Our `tierBonus` replaces them. Player augments stay.
+- **Monster Tier Augments disabled:** override all 15 `target: monsters` files (frontier 1, ascent 2, summit 6, pinnacle 6) under `data/apotheosis/apotheosis/tier_augments/` with `{"neoforge:conditions":[{"type":"neoforge:never"}]}`. Our `tierBonus` replaces them. Player augments stay.
 - **Multiplayer:** tier comes from the nearest player (Apotheosis' rule). Players can still pick a lower unlocked tier, which is accepted.
 
 ## 9. Rewards and loot
@@ -397,7 +397,7 @@ Paths below: `data/<ns>/...` are datapack resource paths. Java classes are under
   - In `ApothMobEvents.finalizeMobSpawns` (`FinalizeSpawnEvent`, priority **LOW**). The mob's health % is preserved.
   - In `AdventureEvents.applyMissedTierAugments` (`EntityJoinLevelEvent`) for entities without the `TIER_AUGMENTS_APPLIED` attachment.
 - **Disabling or overriding:** ship a file at the same path.
-  - To disable one, use `{"neoforge:conditions":[{"type":"neoforge:false"}]}`. Placebo logs an error for empty `{}` files, so don't use those.
+  - To disable one, use `{"neoforge:conditions":[{"type":"neoforge:never"}]}`. Placebo logs an error for empty `{}` files, so don't use those.
   - Values can be replaced the same way. Our mod must load `AFTER` Apotheosis, which is already declared.
 
 ### 4. Apothic Attributes API
