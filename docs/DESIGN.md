@@ -73,7 +73,7 @@ Every ring is wider than the one before it:
 | 20 | 19,999,989 | 29,999,984 | 9,999,995 | 64.91 | 77.89 |
 
 ### 2.3 Ring difficulty
-`D(n) = (n + 1) · ln(n + 2)`, growing as `n·log n`. It is the input to the level formula in §4. In M1 it is computed in code (`RingMath.difficulty`). Moving the curve into `ring_levels.json`, so packs can replace it, comes with the level formula in M2.
+`D(n) = (n + 1) · ln(n + 2)`, growing as `n·log n`. It is the input to the level formula in §4. It is computed in code (`RingMath.difficulty`). Packs tune levels through `k`, `m_dim` and the tier bonus in server config (§4.1). A datapack `ring_levels.json` that replaces the curve itself is deferred until a pack needs it `[A]`.
 
 ### 2.4 Dimensions
 
@@ -128,11 +128,15 @@ Each biome group has base weights in datapack JSON. A region rolls its profile f
 ```
 L = max(1, round(k · m_dim · D(ring) · regionMult) + regionOffset + tierBonus)
 k = 1.5 [A]   m_dim = 1.0 overworld / 1.2 nether / 1.0 end
-tierBonus (data): haven +0, frontier +3, ascent +6, summit +10, pinnacle +15
+tierBonus (server config levels.tierBonus [A]): haven +0, frontier +3, ascent +6, summit +10, pinnacle +15
 ```
+- `k`, the tier bonuses and the §4.2 per-level percentages are live server config (`[levels]`), read at each spawn. Changing them affects new spawns only.
+- Until regions exist (M3), `regionMult = 1` and `regionOffset = 0`.
 - Tier comes from the **nearest player**, the same rule as Apotheosis (`level.getNearestPlayer(x,y,z,-1,false)`). With no player, the tier is Haven.
 - Rough values: Ring 0 ≈ Lv 1, Ring 3 ≈ 10, Ring 6 ≈ 22, Ring 10 ≈ 41, Ring 20 ≈ 97.
-- The level is computed **once at spawn** and stored in an entity attachment (`ringsofdoom:mob_data`), which is synced to clients.
+- The level is computed **once at spawn** and stored in an entity attachment (`ringsofdoom:mob_data`: level, ring, tier), which is saved with the entity and synced to clients.
+  - Main hook: `FinalizeSpawnEvent` at HIGH, before Apotheosis (LOW).
+  - Fallback: `EntityJoinLevelEvent` at HIGH for monsters that arrive without `mob_data`. That covers Apotheosis invaders (`createBoss` + `addFreshEntity`, which may skip `finalizeSpawn`) and monsters saved before the mod was added, which get scaled on their next load by their current position `[A]`.
 - Shown as "Lv N" above the mob under the crosshair, and in the Jade tooltip. It never changes the mob's real name, so it's safe with Apotheosis Elites and Invaders.
 
 ### 4.2 v0.1 scaling (temporary, replaced by §4.3)
@@ -285,7 +289,7 @@ Every element and trait has a counter: our enchantments, or mod items (Curios, a
   }
   ```
   `ring_N_plus` tags contain every material from Ring N or further out. The criterion is added to `requirements`.
-- **Monster Tier Augments disabled:** override all 13 `target: monsters` files under `data/apotheosis/apotheosis/tier_augments/` with `{"neoforge:conditions":[{"type":"neoforge:false"}]}`. Our `tierBonus` replaces them. Player augments stay.
+- **Monster Tier Augments disabled:** override all 15 `target: monsters` files (frontier 1, ascent 2, summit 6, pinnacle 6) under `data/apotheosis/apotheosis/tier_augments/` with `{"neoforge:conditions":[{"type":"neoforge:false"}]}`. Our `tierBonus` replaces them. Player augments stay.
 - **Multiplayer:** tier comes from the nearest player (Apotheosis' rule). Players can still pick a lower unlocked tier, which is accepted.
 
 ## 9. Rewards and loot
@@ -300,8 +304,8 @@ Every element and trait has a counter: our enchantments, or mod items (Curios, a
 
 | Where | What |
 |---|---|
-| `<world>/serverconfig/ringsofdoom-server.toml` (NeoForge `SERVER` config, one per save; new worlds copy `defaultconfigs/ringsofdoom-server.toml` if it exists) | ring params (B, E, baseRings, totalRings), nether scale & multiplier, End rules, density per ring, speed caps, `k`, toggles, debug logging |
-| datapack `data/ringsofdoom/ringsofdoom/` | `ring_levels.json`, `biome_groups/`, `archetypes/`, `affixes/`, `elements/`, `traits/`, `mob_rings/`, `spawn_rules/`, `invader_rules/`, `tier_bonus.json` |
+| `<world>/serverconfig/ringsofdoom-server.toml` (NeoForge `SERVER` config, one per save; new worlds copy `defaultconfigs/ringsofdoom-server.toml` if it exists) | ring params (B, E, baseRings, totalRings), nether scale & multiplier, End rules, `[levels]` (scaleMobs toggle, `k`, health/damage per level, tier bonus), density per ring, speed caps, debug logging |
+| datapack `data/ringsofdoom/ringsofdoom/` | `biome_groups/`, `archetypes/`, `affixes/`, `elements/`, `traits/`, `mob_rings/`, `spawn_rules/`, `invader_rules/` |
 | datapack overrides of Apotheosis | `data/apotheosis/advancement/progression/*.json`, `data/apotheosis/apotheosis/tier_augments/**`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json` |
 | `config/ringsofdoom-client.toml` | region title on/off, nameplate level on/off, HUD options |
 

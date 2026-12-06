@@ -5,6 +5,8 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import dev.counterdark.ringsofdoom.command.RingsOfDoomCommand;
+import dev.counterdark.ringsofdoom.difficulty.MobLevels;
+import dev.counterdark.ringsofdoom.registry.ModAttachments;
 import dev.counterdark.ringsofdoom.ring.RingParamsData;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -26,9 +28,13 @@ public class RingsOfDoom {
     public RingsOfDoom(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
 
+        // Registries are filled through the mod bus.
+        ModAttachments.register(modEventBus);
+
         // Game events (NeoForge.EVENT_BUS), like subscribing to a C# event: bus += handler.
         NeoForge.EVENT_BUS.addListener(RingsOfDoomCommand::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(RingsOfDoom::onServerAboutToStart);
+        MobLevels.register(NeoForge.EVENT_BUS);
     }
 
     /** Server config is loaded and no level exists yet: take the ring layout snapshot before any chunk or mob needs it. */

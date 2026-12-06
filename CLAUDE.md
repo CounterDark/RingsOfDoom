@@ -14,6 +14,7 @@
 - Versions live in `gradle.properties`. Repos and deps are in `build.gradle`, one `exclusiveContent` block per Maven.
 - Required (`implementation`): Placebo 10.0.2, Apothic Attributes 3.1.0, Apotheosis 9.1.0 (`dev.shadowsoffire`, version `${minecraft_version}-${x}`).
 - Dev-only (`localRuntime`, never a dependency of our mod): Apothic Spawners, Apothic Enchanting, Patchouli, JEI, Jade. Curios comes in transitively.
+- Optional integrations are also `compileOnly` (Jade), with their code only under `compat/`. Our mod must still load without them.
 - `neoforge.mods.toml` is a template in `src/main/templates`, expanded by `generateModMetadata`. Apotheosis deps use `ordering="AFTER"` so our data overrides win.
 
 ## Commands (PowerShell, project root)

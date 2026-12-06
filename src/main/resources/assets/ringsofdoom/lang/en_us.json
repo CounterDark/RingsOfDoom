@@ -14,6 +14,19 @@
   "ringsofdoom.configuration.endIslandRadius": "End Island Radius",
   "ringsofdoom.configuration.endRingWidth": "End Ring Width",
   "ringsofdoom.configuration.netherDifficulty": "Nether Difficulty Multiplier",
+  "ringsofdoom.configuration.levels": "Mob Levels",
+  "ringsofdoom.configuration.levels.button": "Mob Levels",
+  "ringsofdoom.configuration.scaleMobs": "Scale Mobs",
+  "ringsofdoom.configuration.levelFactor": "Level Factor (k)",
+  "ringsofdoom.configuration.healthPerLevel": "Health per Level",
+  "ringsofdoom.configuration.damagePerLevel": "Damage per Level",
+  "ringsofdoom.configuration.tierBonus": "World Tier Bonus",
+  "ringsofdoom.configuration.tierBonus.button": "World Tier Bonus",
+  "ringsofdoom.configuration.haven": "Haven",
+  "ringsofdoom.configuration.frontier": "Frontier",
+  "ringsofdoom.configuration.ascent": "Ascent",
+  "ringsofdoom.configuration.summit": "Summit",
+  "ringsofdoom.configuration.pinnacle": "Pinnacle",
 
   "commands.ringsofdoom.info.header": "Rings of Doom at %s, %s (%s)",
   "commands.ringsofdoom.info.ring": "Ring %s of %s · %s%% through (progress %s)",
@@ -21,5 +34,12 @@
   "commands.ringsofdoom.info.next_ring": "next ring at %s",
   "commands.ringsofdoom.info.last_ring": "last ring",
   "commands.ringsofdoom.info.difficulty": "D = %s",
-  "commands.ringsofdoom.info.difficulty_scaled": "D = %s × %s = %s"
+  "commands.ringsofdoom.info.difficulty_scaled": "D = %s × %s = %s",
+  "commands.ringsofdoom.info.level_here": "Mobs spawning here: Lv %s (%s tier %s)",
+  "commands.ringsofdoom.info.mob": "Looking at %s: Lv %s · spawned in Ring %s · %s tier",
+  "commands.ringsofdoom.info.mob_stats": "Health %s / %s (level %s) · Attack %s (level %s)",
+  "commands.ringsofdoom.info.mob_unscaled": "Looking at %s: not scaled by Rings of Doom",
+
+  "ringsofdoom.jade.level": "Lv %s",
+  "config.jade.plugin_ringsofdoom.mob_level": "Rings of Doom: Mob Level"
 }

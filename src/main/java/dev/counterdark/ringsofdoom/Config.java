@@ -57,6 +57,39 @@ public class Config {
         BUILDER.pop();
     }
 
+    // --- Mob levels (DESIGN §4.1, §4.2). Balance knobs, read at each spawn, safe to change at any time. ---
+    static {
+        BUILDER.comment("Mob levels and v0.1 stat scaling (DESIGN §4). Applied when a mob spawns; existing mobs keep their level.")
+                .push("levels");
+    }
+
+    public static final ModConfigSpec.BooleanValue SCALE_MOBS = BUILDER
+            .comment("Give monsters a level and scale their stats. Turn off to disable all mob changes.")
+            .define("scaleMobs", true);
+    public static final ModConfigSpec.DoubleValue LEVEL_FACTOR = BUILDER
+            .comment("k: level = max(1, round(k * dimensionMultiplier * D(ring) * regionMult) + regionOffset + tierBonus).")
+            .defineInRange("levelFactor", 1.5, 0.0, 100.0);
+    public static final ModConfigSpec.DoubleValue HEALTH_PER_LEVEL = BUILDER
+            .comment("Max health bonus per level above 1: health x (1 + value * (level - 1)).")
+            .defineInRange("healthPerLevel", 0.08, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue DAMAGE_PER_LEVEL = BUILDER
+            .comment("Attack damage bonus per level above 1: damage x (1 + value * (level - 1)).")
+            .defineInRange("damagePerLevel", 0.05, 0.0, 10.0);
+
+    static {
+        BUILDER.comment("Levels added for the World Tier of the nearest player (Apotheosis).").push("tierBonus");
+    }
+
+    public static final ModConfigSpec.IntValue TIER_BONUS_HAVEN = BUILDER.defineInRange("haven", 0, -1000, 1000);
+    public static final ModConfigSpec.IntValue TIER_BONUS_FRONTIER = BUILDER.defineInRange("frontier", 3, -1000, 1000);
+    public static final ModConfigSpec.IntValue TIER_BONUS_ASCENT = BUILDER.defineInRange("ascent", 6, -1000, 1000);
+    public static final ModConfigSpec.IntValue TIER_BONUS_SUMMIT = BUILDER.defineInRange("summit", 10, -1000, 1000);
+    public static final ModConfigSpec.IntValue TIER_BONUS_PINNACLE = BUILDER.defineInRange("pinnacle", 15, -1000, 1000);
+
+    static {
+        BUILDER.pop(2);
+    }
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     /** Ring layout from the current config. Throws IllegalArgumentException if the values don't fit together. */

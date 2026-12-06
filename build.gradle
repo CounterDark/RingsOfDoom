@@ -147,6 +147,9 @@ dependencies {
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
     localRuntime "maven.modrinth:jade:${jade_version}"
 
+    // --- Optional integrations we compile against but never require (code isolated in compat/) ---
+    compileOnly "maven.modrinth:jade:${jade_version}"
+
     // --- Unit tests (pure logic only, no Minecraft running) ---
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
