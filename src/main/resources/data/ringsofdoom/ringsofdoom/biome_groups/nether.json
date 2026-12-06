@@ -1,0 +1,8 @@
+{
+  "biomes": ["#minecraft:is_nether"],
+  "priority": 5,
+  "level_mult": { "base": 1.0, "variance": 0.1 },
+  "level_offset": { "min": [-1, 0], "max": [1, 3] },
+  "elements": { "fire": 40, "stone": 10 },
+  "archetypes": { "all_rounder": 40, "offensive": 30, "defensive": 30 }
+}

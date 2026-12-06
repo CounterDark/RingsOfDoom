@@ -1,0 +1,8 @@
+{
+  "biomes": ["#c:is_snowy", "#c:is_icy"],
+  "priority": 60,
+  "level_mult": { "base": 1.0, "variance": 0.1 },
+  "level_offset": { "min": [-1, 0], "max": [1, 3] },
+  "elements": { "cold": 45, "lightning": 10, "stone": 5 },
+  "archetypes": { "all_rounder": 40, "offensive": 30, "defensive": 30 }
+}

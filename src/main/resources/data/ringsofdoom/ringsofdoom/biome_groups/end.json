@@ -1,0 +1,8 @@
+{
+  "biomes": ["#minecraft:is_end"],
+  "priority": 50,
+  "level_mult": { "base": 1.0, "variance": 0.1 },
+  "level_offset": { "min": [-1, 0], "max": [1, 3] },
+  "elements": { "void": 35, "arcane": 25, "lightning": 5 },
+  "archetypes": { "all_rounder": 40, "offensive": 30, "defensive": 30 }
+}

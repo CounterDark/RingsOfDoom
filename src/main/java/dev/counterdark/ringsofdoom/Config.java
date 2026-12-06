@@ -90,6 +90,24 @@ public class Config {
         BUILDER.pop(2);
     }
 
+    // --- Regions (DESIGN §3). ---
+    static {
+        BUILDER.comment("Regions (DESIGN §3): seeded Voronoi cells combined with biome groups.").push("regions");
+    }
+
+    public static final ModConfigSpec.IntValue REGION_CELL_SIZE = BUILDER
+            .comment("Voronoi grid size in blocks; regions are roughly this wide. Saved into the world the first time it",
+                    "starts (data/ringsofdoom/region_params.dat); changing it later has no effect on that world.")
+            .defineInRange("cellSize", 768, 16, 1_000_000);
+    public static final ModConfigSpec.IntValue REGION_TITLE_COOLDOWN = BUILDER
+            .comment("Seconds before the same region (and ring) can show its title again. Stops title spam when walking",
+                    "along a biome or ring border. Live setting.")
+            .defineInRange("titleCooldownSeconds", 60, 0, 3600);
+
+    static {
+        BUILDER.pop();
+    }
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     /** Ring layout from the current config. Throws IllegalArgumentException if the values don't fit together. */

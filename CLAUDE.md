@@ -94,5 +94,6 @@ These appear in `run/logs/latest.log` during `runClient` and are not caused by o
 | `Missing subtitle translation{key='apothic_attributes.subtitle.dodge'}` | Apothic Attributes lang file | Upstream bug in Apothic Attributes. |
 | `mixin: Error loading class: org/violetmoon/quark/...` / `com/hollingsworth/arsnouveau/...` (`ClassNotFoundException`) | Optional compat mixins in Apotheosis family | Target mods (Quark, Ars Nouveau) are not installed; the mixins skip themselves. |
 | `shader program does not use sampler Sampler2` | NeoForge render pipelines | Vanilla/NeoForge noise. |
+| `Couldn't parse data file 'neoforge:global_loot_modifiers' ... No key type ... apothic_enchanting:warden_tendril` | Apothic Enchanting's `global_loot_modifiers.json` (dev-only runtime mod) | Their data file, old format on 26.1. Not shipped with our mod. |
 
 If a **new** warning or error mentions `ringsofdoom` or one of our classes, it is ours: fix it.

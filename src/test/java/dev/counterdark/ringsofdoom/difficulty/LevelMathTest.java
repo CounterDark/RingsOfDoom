@@ -37,6 +37,22 @@ class LevelMathTest {
     }
 
     @Test
+    void regionMultiplierScalesBeforeRounding() {
+        // Ring 3: round(1.5 * 6.44 * 1.1) = round(10.63) = 11
+        assertEquals(11, LevelMath.level(K, 1.0, RingMath.difficulty(3), 1.1, 0, 0));
+    }
+
+    @Test
+    void averageLevelIsMiddleOfOffsetRange() {
+        // base 10, offsets -1..+3 -> middle +1 -> 11; Frontier +3 -> 14
+        assertEquals(11, LevelMath.averageLevel(10, -1, 3, 0));
+        assertEquals(14, LevelMath.averageLevel(10, -1, 3, 3));
+        // middle +0.5 rounds up
+        assertEquals(11, LevelMath.averageLevel(10, 0, 1, 0));
+        assertEquals(1, LevelMath.averageLevel(1, -5, -3, 0));
+    }
+
+    @Test
     void levelBonusIsZeroAtLevelOne() {
         assertEquals(0.0, LevelMath.levelBonus(1, 0.08));
         assertEquals(0.0, LevelMath.levelBonus(0, 0.08)); // invalid levels are treated as 1

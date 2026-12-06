@@ -1,18 +1,24 @@
 package dev.counterdark.ringsofdoom.command;
 
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 
+import dev.counterdark.ringsofdoom.RingsOfDoom;
 import dev.counterdark.ringsofdoom.difficulty.MobData;
 import dev.counterdark.ringsofdoom.difficulty.MobLevels;
+import dev.counterdark.ringsofdoom.region.RegionKey;
+import dev.counterdark.ringsofdoom.region.RegionProfile;
 import dev.counterdark.ringsofdoom.ring.RingDimension;
 import dev.counterdark.ringsofdoom.ring.RingMath;
 import dev.counterdark.ringsofdoom.ring.RingParams;
 import dev.counterdark.ringsofdoom.ring.Rings;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -25,6 +31,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -79,9 +86,19 @@ public final class RingsOfDoomCommand {
                 : Component.translatable("commands.ringsofdoom.info.difficulty_scaled",
                         decimal(ring.difficulty()), decimal(mult), decimal(ring.difficulty() * mult)), false);
 
-        MobLevels.LevelInfo here = MobLevels.levelAt(level, pos.x, pos.y, pos.z);
+        Holder<Biome> biome = level.getBiome(BlockPos.containing(pos));
+        MobLevels.LevelInfo here = MobLevels.levelAt(level, biome, pos.x, pos.y, pos.z);
+        RegionProfile region = here.region();
+        RegionKey key = region.key();
+        source.sendSuccess(() -> Component.translatable("commands.ringsofdoom.info.region",
+                region.name(), key.group().toString(), key.cellX(), key.cellZ()), false);
+        source.sendSuccess(() -> Component.translatable("commands.ringsofdoom.info.region_level",
+                decimal(region.levelMult()), signed(region.offsetMin()), signed(region.offsetMax())), false);
+        source.sendSuccess(() -> Component.translatable("commands.ringsofdoom.info.region_elements",
+                region.dominantElement() == null ? "-" : region.dominantElement().toString(),
+                weights(region.elementWeights()), weights(region.archetypeWeights())), false);
         source.sendSuccess(() -> Component.translatable("commands.ringsofdoom.info.level_here",
-                here.level(), here.tier().toComponent(), signed(here.tierBonus())), false);
+                here.minLevel(), here.maxLevel(), here.averageLevel(), here.tier().toComponent(), signed(here.tierBonus())), false);
 
         // The mob under the crosshair, if the command was run by an entity (a player).
         Entity viewer = source.getEntity();
@@ -127,6 +144,17 @@ public final class RingsOfDoomCommand {
         AttributeInstance instance = mob.getAttribute(attribute);
         AttributeModifier modifier = instance == null ? null : instance.getModifier(id);
         return modifier == null ? "-" : "+" + percent(modifier.amount());
+    }
+
+    /** "fire 45%, cold 20%, ..." as shares of the total, heaviest first. Our own namespace is left out. */
+    private static String weights(Map<Identifier, Double> weights) {
+        double total = weights.values().stream().mapToDouble(Double::doubleValue).sum();
+        if (total <= 0) return "-";
+        return weights.entrySet().stream()
+                .sorted(Map.Entry.<Identifier, Double>comparingByValue().reversed())
+                .map(e -> (e.getKey().getNamespace().equals(RingsOfDoom.MODID) ? e.getKey().getPath() : e.getKey().toString())
+                        + " " + percent(e.getValue() / total) + "%")
+                .collect(Collectors.joining(", "));
     }
 
     private static String signed(int value) {

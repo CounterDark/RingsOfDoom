@@ -10,13 +10,30 @@ public final class LevelMath {
      * @param k            global level factor (config)
      * @param dimMult      m_dim, the dimension multiplier
      * @param difficulty   D(ring)
-     * @param regionMult   region level multiplier (1.0 until regions exist, M3)
-     * @param regionOffset region level offset (0 until regions exist, M3)
+     * @param regionMult   region level multiplier
+     * @param regionOffset region level offset (picked per spawn from the region's range)
      * @param tierBonus    bonus from the nearest player's World Tier
      */
     public static int level(double k, double dimMult, double difficulty, double regionMult, int regionOffset, int tierBonus) {
-        long scaled = Math.round(k * dimMult * difficulty * regionMult);
-        return (int) Math.max(1, scaled + regionOffset + tierBonus);
+        return withOffset(baseLevel(k, dimMult, difficulty, regionMult), regionOffset, tierBonus);
+    }
+
+    /** round(k · m_dim · D · regionMult): the part of the level that is the same for every spawn at a position. */
+    public static int baseLevel(double k, double dimMult, double difficulty, double regionMult) {
+        return (int) Math.round(k * dimMult * difficulty * regionMult);
+    }
+
+    /** max(1, base + offset + tierBonus). */
+    public static int withOffset(int baseLevel, int offset, int tierBonus) {
+        return Math.max(1, baseLevel + offset + tierBonus);
+    }
+
+    /**
+     * Average level of spawns at a position, the middle of the region's offset range (shown in the region title).
+     * A .5 middle rounds up.
+     */
+    public static int averageLevel(int baseLevel, int offsetMin, int offsetMax, int tierBonus) {
+        return (int) Math.max(1, Math.round(baseLevel + (offsetMin + offsetMax) / 2.0 + tierBonus));
     }
 
     /**

@@ -91,35 +91,57 @@ Every ring is wider than the one before it:
 ## 3. Regions
 
 ### 3.1 What a region is
-- The world is split into **jittered Voronoi cells** (default cell size 768 blocks `[A]`). Seed points come from `hash(worldSeed, cellX, cellZ)`, and the cell is the nearest seed point.
-- **Biome group:** the biome at the position is mapped through `biome_groups` data, by biome tags or ids with priority.
-  - Groups: forest, plains, desert, badlands, jungle, taiga, snowy, mountain, swamp, ocean, cave, nether_*, end, other `[A]`.
+- The world is split into **jittered Voronoi cells** (default cell size 768 blocks `[A]`). Each grid square of `cellSize` blocks holds one seed point at `hash(worldSeed, dimension, cellX, cellZ)`, kept 10–90% inside the square. The cell is the nearest seed point, found by checking the 5×5 squares around the position (always exact for that jitter range).
+  - `cellSize` is server config `[regions] cellSize`, snapshotted into `data/ringsofdoom/region_params.dat` when the world first starts, like the ring layout. Delete that file to re-layout regions.
+  - Hashing is our own SplitMix64 (`RegionHash`), so regions never change between Java versions. Changing it reshuffles every world.
+- **Biome group:** the biome at the position (3D, so caves count) is mapped through `biome_groups` data, by biome tags or ids. The matching group with the highest `priority` wins; ties go to the lower id. No match → `ringsofdoom:other`.
+  - Groups `[A]`: cave (100), snowy (60), mountain (50), badlands (45), desert, jungle, swamp (40), ocean incl. beaches and rivers (35), taiga (30), forest (20), plains incl. savanna (10), other (0); Nether: nether_wastes, nether_crimson, nether_warped, nether_soul_valley, nether_basalt (50), nether for modded Nether biomes (5); End: end.
 - **Region key** = `(dimension, cellX, cellZ, biomeGroup)`. **Region seed** = `hash(worldSeed, key)`.
 - Two forests in different cells are two different regions with different weights. Lookup is O(1) and needs no scanning.
+- Profiles are cached per region key (LRU, 4096). Caches are cleared on `/reload` and when the server stops.
 
 ### 3.2 Per-world region profile (data base + seeded variance)
 Each biome group has base weights in datapack JSON. A region rolls its profile from its seed, lazily, and caches it:
 
 - `levelMult`: base × (1 ± variance), e.g. 0.9–1.1.
-- `levelOffset` range: e.g. −1..+3. Each spawn picks a value in that range, which gives the per-region level spread.
-- Element weights, archetype weights, affix weights and spawn weight multipliers, each base × seeded variation. One element may get boosted.
-- `name`: seeded adjective + group name, e.g. "Ashen Forest" `[A]`.
+- `levelOffset` range: the region rolls its lowest offset from `min` and its highest from `max` (e.g. −1..+3). Each spawn picks a value in that range, which gives the per-region level spread.
+- Element and archetype weights: each base × (1 ± `weight_variance`). One **dominant element** is picked by those weights and multiplied by `element_boost`. Affix weights and spawn weight multipliers join the profile in M4 and M6.
+- `name`: adjective + group name, e.g. "Ashen Forest". **The adjective comes from the dominant element** (`elements/<id>.json` → `name_adjectives`), so the name hints at what the region's mobs do: an "Ashen" region favours fire. Falls back to the group's own `name_adjectives`, then to the bare group name. Traits get name themes the same way in M9 `[A]`.
+- The roll order is part of the world format (`RegionRoller`): new rolls go at the end.
 
 ```json
 // data/ringsofdoom/ringsofdoom/biome_groups/forest.json
 {
-  "biomes": ["#minecraft:is_forest", "minecraft:dark_forest"],
-  "priority": 10,
+  "biomes": ["#minecraft:is_forest", "minecraft:dark_forest", "minecraft:pale_garden"],
+  "priority": 20,
+  "name": "Forest",                         // optional; default lang key biome_group.<ns>.<id>
   "level_mult": { "base": 1.0, "variance": 0.1 },
   "level_offset": { "min": [-1, 0], "max": [1, 3] },
-  "elements": { "nature": 30, "fire": 10, "cold": 5 },
+  "elements": { "poison": 30, "fire": 10, "cold": 5 },   // ids without namespace mean ringsofdoom:
   "archetypes": { "all_rounder": 40, "offensive": 30, "defensive": 30 },
-  "name_adjectives": ["Ashen", "Whispering", "Rotting", "Verdant"]
+  "weight_variance": 0.5,                   // optional, default 0.5
+  "element_boost": 2.0,                     // optional, default 2.0
+  "name_adjectives": ["Whispering"]         // optional fallback
 }
 ```
 
+```json
+// data/ringsofdoom/ringsofdoom/elements/fire.json (M3 uses only these two fields; M5 adds damage, resistance, opposes)
+{ "color": "#E8622C", "name_adjectives": ["Ashen", "Scorched", "Smouldering", "Cinder", "Burning"] }
+```
+
 ### 3.3 Visibility
-- A short on-screen title when entering a new ring or region ("Ring 3 · Ashen Forest"). The server detects the change per player and sends a payload.
+- A short **region title at the top centre of the screen** when entering a new ring or region:
+  ```
+        Ashen Forest
+  ──────────────────────
+     Ring 3  ·  Lv ~11
+  ```
+  - **Server sends data only** (`ringsofdoom:region_title` payload): ring, average level and region name (a Component, translated on the client). The client owns every visual choice: layout, colours, fade, duration.
+  - Average level = level formula with the middle of the region's offset range, for **the receiving player's own** World Tier.
+  - The server checks each player every 20 ticks. A title is sent when the (region, ring) pair changes, unless that pair was shown to the player within `[regions] titleCooldownSeconds` (60 `[A]`), which stops spam along biome or ring borders. Login, dimension change and respawn always show it.
+  - Client (`ringsofdoom-client.toml` `[regionTitle]`): `enabled`, `seconds` (3 `[A]`, plus 0.3 s fade in and 0.8 s fade out). The title moves below boss bars when any are shown.
+  - Shown in every dimension `[A]`.
 - `/ringsofdoom info` shows ring, progress, D, region name, region profile and the computed level at the player's position. When the player looks at a mob, it shows that mob's level, archetype and affixes.
 
 ## 4. Mob levels and stats
@@ -131,7 +153,8 @@ k = 1.5 [A]   m_dim = 1.0 overworld / 1.2 nether / 1.0 end
 tierBonus (server config levels.tierBonus [A]): haven +0, frontier +3, ascent +6, summit +10, pinnacle +15
 ```
 - `k`, the tier bonuses and the §4.2 per-level percentages are live server config (`[levels]`), read at each spawn. Changing them affects new spawns only.
-- Until regions exist (M3), `regionMult = 1` and `regionOffset = 0`.
+- `regionMult` and the offset range come from the region profile at the spawn position (§3.2). Each spawn picks `regionOffset` uniformly from the range with the mob's random.
+- During chunk generation the biome is read from the generating region, never from the `ServerLevel`, so a spawn can't wait on its own chunk.
 - Tier comes from the **nearest player**, the same rule as Apotheosis (`level.getNearestPlayer(x,y,z,-1,false)`). With no player, the tier is Haven.
 - Rough values: Ring 0 ≈ Lv 1, Ring 3 ≈ 10, Ring 6 ≈ 22, Ring 10 ≈ 41, Ring 20 ≈ 97.
 - The level is computed **once at spawn** and stored in an entity attachment (`ringsofdoom:mob_data`: level, ring, tier), which is saved with the entity and synced to clients.
@@ -304,10 +327,10 @@ Every element and trait has a counter: our enchantments, or mod items (Curios, a
 
 | Where | What |
 |---|---|
-| `<world>/serverconfig/ringsofdoom-server.toml` (NeoForge `SERVER` config, one per save; new worlds copy `defaultconfigs/ringsofdoom-server.toml` if it exists) | ring params (B, E, baseRings, totalRings), nether scale & multiplier, End rules, `[levels]` (scaleMobs toggle, `k`, health/damage per level, tier bonus), density per ring, speed caps, debug logging |
-| datapack `data/ringsofdoom/ringsofdoom/` | `biome_groups/`, `archetypes/`, `affixes/`, `elements/`, `traits/`, `mob_rings/`, `spawn_rules/`, `invader_rules/` |
+| `<world>/serverconfig/ringsofdoom-server.toml` (NeoForge `SERVER` config, one per save; new worlds copy `defaultconfigs/ringsofdoom-server.toml` if it exists) | ring params (B, E, baseRings, totalRings), nether scale & multiplier, End rules, `[levels]` (scaleMobs toggle, `k`, health/damage per level, tier bonus), `[regions]` (cellSize, titleCooldownSeconds), density per ring, speed caps, debug logging |
+| datapack `data/ringsofdoom/ringsofdoom/` | `biome_groups/`, `archetypes/`, `affixes/`, `elements/`, `traits/`, `mob_rings/`, `spawn_rules/`, `invader_rules/` (M3 has `biome_groups/` and `elements/`; both reload with `/reload`) |
 | datapack overrides of Apotheosis | `data/apotheosis/advancement/progression/*.json`, `data/apotheosis/apotheosis/tier_augments/**`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json` |
-| `config/ringsofdoom-client.toml` | region title on/off, nameplate level on/off, HUD options |
+| `config/ringsofdoom-client.toml` | `[regionTitle]` enabled, seconds; later: nameplate level on/off, HUD options |
 
 Modpack makers can redefine rings (via config), regions, levels and all content (via datapacks).
 
@@ -331,7 +354,7 @@ Rings (all 3 dimensions) + levels (ring + region + tier) + health/damage scaling
 3. Giant Zombie: custom AI goal for `minecraft:giant`, or a scaled zombie?
 4. Exact item list of ring-unlocking and Ring 7+ items (the `ringsofdoom:spawner_blocked` tag).
 5. Exact budget numbers (`pointsPerLevel`, archetype multipliers) once v0.1 is playtested.
-6. Should region titles show in the Nether and End?
+6. ~~Should region titles show in the Nether and End?~~ Yes for now `[A]` (§3.3); revisit after playtesting.
 7. Endgame gear and enchant list (counters per element and trait).
 8. Answers to the Discord questions below may simplify invader ring-locking and tier gating.
 
